@@ -44,6 +44,9 @@ menu-rows:
   main-menu: 4
   backup-selector: 4
 
+# if enabled, even backups where the players' inventory is empty are saved
+save-empty-backups: false
+
 # if your server often doesn't stop randomly and axir spams stuff, try disabling this
 # runs the databases builtin cleanup mechanism to decrease disk size
 # if you have 100K+ backups or a lot of storage you can disable this as this could slow down the server shutdown process
@@ -88,6 +91,14 @@ search:
   # how many search tasks threads can run at a time? these run asynchronously, however if you set this high, it can overload the cpu
   maximum-tasks: 4
 
+# changes to this setting are only updated after a restart
+command-aliases:
+  - "axinventoryrestore"
+  - "axir"
+  - "axinvrestore"
+  - "invrestore"
+  - "inventoryrestore"
+
 # should be plugin notify you if there is a new update?
 update-notifier:
   # if enabled, it will display the message in the console
@@ -100,4 +111,4 @@ update-notifier:
 debug: false
 
 # do not change this
-version: 9
+version: 10

@@ -15,9 +15,9 @@ import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.DefaultFor;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
+import revxrsal.commands.orphan.OrphanCommand;
 
-@Command({"axinventoryrestore", "axir", "axinvrestore", "invrestore", "inventoryrestore"})
-public class Commands {
+public class Commands implements OrphanCommand {
 
     @DefaultFor({"~", "~ help"})
     public void help(@NotNull CommandSender sender) {

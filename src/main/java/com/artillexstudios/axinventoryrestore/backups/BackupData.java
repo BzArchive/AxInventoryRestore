@@ -117,9 +117,9 @@ public class BackupData {
         return cause;
     }
 
-    public CompletableFuture<ArrayList<ItemStack>> getInShulkers(@NotNull String restorerName) {
+    public CompletableFuture<List<ItemStack>> getInShulkers(@NotNull String restorerName) {
         return getItems().thenApply(items -> {
-            ArrayList<ItemStack> shulkerItems = new ArrayList<>();
+            List<ItemStack> shulkerItems = new ArrayList<>();
             List<ItemStack> itemsCopy = new ArrayList<>(Arrays.asList(items));
 
             while (!itemsCopy.isEmpty()) {
@@ -134,7 +134,7 @@ public class BackupData {
                 BlockStateMeta im = (BlockStateMeta) shulkerIt.getItemMeta();
                 ShulkerBox shulker = (ShulkerBox) im.getBlockState();
 
-                final Iterator<ItemStack> iterator = itemsCopy.iterator();
+                Iterator<ItemStack> iterator = itemsCopy.iterator();
                 while (iterator.hasNext()) {
                     ItemStack it = iterator.next();
                     if (it == null) {

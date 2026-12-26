@@ -262,14 +262,14 @@ public abstract class Base implements Database {
             return;
         }
 
-        boolean isEmpty = true;
-
-        for (ItemStack it : items) {
-            if (it == null || it.getType().isAir()) continue;
-            isEmpty = false;
-            break;
+        boolean isEmpty = !CONFIG.getBoolean("save-empty-backups", false);
+        if (isEmpty) {
+            for (ItemStack it : items) {
+                if (it == null || it.getType().isAir()) continue;
+                isEmpty = false;
+                break;
+            }
         }
-
         if (isEmpty) {
             return;
         }

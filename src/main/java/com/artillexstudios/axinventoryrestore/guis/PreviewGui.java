@@ -125,8 +125,8 @@ public class PreviewGui {
             }));
 
             final int starterFinal = starter;
-            backupData.getInShulkers(viewer.getName()).thenAccept(item -> {
-                previewGui.setItem(starterFinal + 6, new GuiItem(ItemBuilder.create(LANG.getSection("guis.previewgui.export-as-shulker"), Map.of("%shulker-amount%", Integer.toString(item.size()))).get(), event -> {
+            backupData.getInShulkers(viewer.getName()).thenAccept(shulkers -> {
+                previewGui.setItem(starterFinal + 6, new GuiItem(ItemBuilder.create(LANG.getSection("guis.previewgui.export-as-shulker"), Map.of("%shulker-amount%", Integer.toString(shulkers.size()))).get(), event -> {
                     event.setCancelled(true);
 
                     if (!viewer.hasPermission("axinventoryrestore.export")) {
@@ -136,8 +136,8 @@ public class PreviewGui {
 
                     AxirEvents.callBackupExportEvent(viewer, backupData);
 
-                    for (ItemStack i : item) {
-                        viewer.getInventory().addItem(i);
+                    for (ItemStack shulker : shulkers) {
+                        viewer.getInventory().addItem(shulker);
                     }
                 }));
                 previewGui.update();
