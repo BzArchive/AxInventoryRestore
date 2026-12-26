@@ -146,7 +146,7 @@ public class BackupData {
                     if (Tag.SHULKER_BOXES.isTagged(it.getType())) {
                         shulkerItems.add(it);
                     } else {
-                        shulker.getInventory().addItem(it);
+                        shulker.getInventory().addItem(it.clone());
                     }
                     iterator.remove();
                 }
